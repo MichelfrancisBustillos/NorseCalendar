@@ -22,6 +22,7 @@ class Holiday():
     end_date: Optional[datetime.datetime]=None
     description: Optional[str]=None
     schedule: Optional[str]=None
+    religion: Optional[str]=None
 
 @dataclass
 class MoonPhase:
@@ -138,7 +139,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
             next(i for i, x in enumerate(holidays) if x.name == 'Winter Solstice')
         ].start_date + datetime.timedelta(days=12),
         "12 day celebration, each day celebrating a different God/Goddess/community/kin",
-        "Start: Winter Solstice, End: 12 days after the Winter Solstice."
+        "Start: Winter Solstice, End: 12 days after the Winter Solstice.",
+        "Norse Paganism"
     ))
     holidays.append(Holiday(
         "Thorrablot",
@@ -147,7 +149,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
         ].start_date)),
         None,
         "Welcoming Old man winter and Thor into the home to allow them to warm up after a cold winter",
-        "The full moon after the new moon following the Winter Solstice."
+        "The full moon after the new moon following the Winter Solstice.",
+        "Norse Paganism"
     ))
     holidays.append(Holiday(
         "Disting",
@@ -156,7 +159,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
         ].start_date),
         None,
         "Celebration of Freya and the love in your life",
-        "The full moon after the Thorrablot."
+        "The full moon after the Thorrablot.",
+        "Norse Paganism"
     ))
     holidays.append(Holiday(
         "Mid-Winter",
@@ -167,7 +171,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
             next(i for i, x in enumerate(holidays) if x.name == 'Thorrablot')
         ].start_date),
         "Marks the year's longest night and the symbolic rebirth of the sun",
-        "Start: Thorrablot, End: Next New Moon"
+        "Start: Thorrablot, End: Next New Moon",
+        "Norse Paganism"
     ))
     holidays.append(Holiday(
         "Lenzen",
@@ -178,7 +183,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
             next(i for i, x in enumerate(holidays) if x.name == 'Spring Equinox')
         ].start_date),
         "Comes in a perilous time in spring when food supplies that were stored for the winter were running low and new sources were not available yet, fasting during this time is used to honor those who suffered with hunger and famine",
-        "Start: Full moon before the Spring Equinox, End: Full moon after the Spring Equinox"
+        "Start: Full moon before the Spring Equinox, End: Full moon after the Spring Equinox",
+        "Norse Paganism"
     ))
     holidays.append(Holiday(
         "Offering to Freya",
@@ -187,7 +193,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
         ].start_date,
         None,
         "Celebrates Freya's gift of fertility over the land and her hand in making spring come",
-        "The Spring Equinox"
+        "The Spring Equinox",
+        "Norse Paganism"
     ))
     holidays.append(Holiday(
         "Ostara",
@@ -196,7 +203,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
         ].start_date),
         None,
         "A celebration of spring, making it through the winter. Celebrating Idunn, freya, Ostara",
-        "The full moon after the Spring Equinox."
+        "The full moon after the Spring Equinox.",
+        "Norse Paganism"
     ))
     holidays.append(Holiday(
         "Sigrblot",
@@ -205,7 +213,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
         ].start_date),
         None,
         "Marks the start of campaigning season where weather was getting warmer, Offering sacrifices for victories in battle",
-        "The new moon after Ostara."
+        "The new moon after Ostara.",
+        "Norse Paganism"
     ))
     holidays.append(Holiday(
         "Summer Nights Holy Tide",
@@ -216,7 +225,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
             next(i for i, x in enumerate(holidays) if x.name == 'Sigrblot')
         ].start_date,
         "The spring festival that marked the beginning of the Norse year's summer season",
-        "Start: Ostara, End: Sigrblot"
+        "Start: Ostara, End: Sigrblot",
+        "Norse Paganism"
     ))
     holidays.append(Holiday(
         "Mid-Summer",
@@ -225,7 +235,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
         ].start_date,
         None,
         "Marks the peak power of the sun goddess Sol (Sunna), celebrating the shortest night of the year",
-        "The Summer Solstice"
+        "The Summer Solstice",
+        "Norse Paganism"
     ))
     holidays.append(Holiday(
         "Lammas",
@@ -234,7 +245,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
         ].start_date),
         None,
         "Marks the start of the Harvest season (Gratitude for hard work leading to abundance)",
-        "The full moon closest to the Fall Equinox."
+        "The full moon closest to the Fall Equinox.",
+        "Norse Paganism"
     ))
     holidays.append(Holiday(
         "Hausblot",
@@ -243,7 +255,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
         ].start_date),
         None,
         "Celebration of giving thanks for the bountiful harvest and time to prepare for the coming winter",
-        "The new moon after Lammas."
+        "The new moon after Lammas.",
+        "Norse Paganism"
     ))
     holidays.append(Holiday(
         "Harvest Home Holy Tide",
@@ -254,7 +267,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
             next(i for i, x in enumerate(holidays) if x.name == 'Hausblot')
         ].start_date,
         "Marks the end of the summer season, serving as the major harvest and community celebration",
-        "Start: Lammas, End: Hausblot"
+        "Start: Lammas, End: Hausblot",
+        "Norse Paganism"
     ))
 
     holidays.append(Holiday(
@@ -264,7 +278,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
         ].start_date)),
         None,
         "Remembering the fallen male ancestors and offerings to honor the protective spirits of the land",
-        "The two full moons after the Fall Equinox."
+        "The two full moons after the Fall Equinox.",
+        "Norse Paganism"
     ))
 
     holidays.append(Holiday(
@@ -274,7 +289,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
         ].start_date),
         None,
         "Remembering the fallen female ancestors and offerings to honor the family protective spirits",
-        "The new moon after the Alfablot."
+        "The new moon after the Alfablot.",
+        "Norse Paganism"
     ))
 
     holidays.append(Holiday(
@@ -286,7 +302,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
             next(i for i, x in enumerate(holidays) if x.name == 'Disablot')
         ].start_date,
         "Starts a series of sacrifices celebrating love for friends and family and those who have fallen",
-        "Start: Alfablot, End: Disablot"
+        "Start: Alfablot, End: Disablot",
+        "Norse Paganism"
     ))
 
     holidays.append(Holiday(
@@ -295,7 +312,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
         datetime.datetime(year, 2, 1),
         None,
         "Welcoming Goi and Freya into the home to warm up and thanking them for the spring time to come",
-        "February 1st"
+        "February 1st",
+        "Norse Paganism"
     ))
 
     holidays.append(Holiday(
@@ -304,7 +322,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
         datetime.datetime(year, 4, 1),
         None,
         "A day for pranks and tricks, made in honor of the trickster god",
-        "April 1st"
+        "April 1st",
+        "Norse Paganism"
     ))
 
     holidays.append(Holiday(
@@ -313,7 +332,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
         datetime.datetime(year, 7, 13),
         None,
         "Honoring Loki’s transformative fire, often involving rituals to 'burn away' stagnant energy or personal obstacles",
-        "July 13th"
+        "July 13th",
+        "Norse Paganism"
     ))
 
     holidays.append(Holiday(
@@ -322,7 +342,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
         datetime.datetime(year, 4, 30),
         None,
         "Marks the official end of winter and the beginning of spring",
-        "April 30th"
+        "April 30th",
+        "Norse Paganism"
     ))
 
     holidays.append(Holiday(
@@ -331,7 +352,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
         datetime.datetime(year, 5, 1),
         None,
         "Celebrating the hope for triumph of our values: courageousness, solidarity, and generosity over selfishness and greed",
-        "May 1st"
+        "May 1st",
+        "Norse Paganism"
     ))
 
     previous_winter_solstice = datetime.datetime(phenoms_prev_json['data'][5]['year'],
@@ -346,7 +368,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
         ].start_date) - previous_winter_solstice) / 2)),
         None,
         "The preparation for the start of the planting season",
-        "Halfway between previous Winter Solstice and Spring Equinox"
+        "Halfway between previous Winter Solstice and Spring Equinox",
+        "Norse Paganism"
     ))
 
     # Add Sunwait holidays
@@ -358,7 +381,8 @@ def calculate_dates(year: int) -> List[Holiday] | None:
             ].start_date) - datetime.timedelta(days=each*7),
             None,
             "Each night celebrates the first 6 runes of Freya's Aett",
-            "Start: 6th Thursday before Winter Solstice, End: Thursday before Winter Solstice"
+            "Start: 6th Thursday before Winter Solstice, End: Thursday before Winter Solstice",
+            "Norse Paganism"
         )
         holidays.append(sunwait)
 
@@ -388,14 +412,15 @@ def write_holidays(year: int) -> None:
     if holidays is not None:
         for holiday in holidays:
             cursor.execute('''
-                INSERT INTO holidays (name, start_date, end_date, description, schedule)
-                VALUES (?, ?, ?, ?, ?)
+                INSERT INTO holidays (name, start_date, end_date, description, schedule, religion)
+                VALUES (?, ?, ?, ?, ?, ?)
             ''', (
                 holiday.name,
                 holiday.start_date.strftime('%Y-%m-%d'),
                 holiday.end_date.strftime('%Y-%m-%d') if holiday.end_date else None,
                 holiday.description,
-                holiday.schedule
+                holiday.schedule,
+                holiday.religion
             ))
         cursor.execute('''
                 INSERT INTO years (year) VALUES (?)

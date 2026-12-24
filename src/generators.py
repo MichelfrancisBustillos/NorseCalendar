@@ -62,7 +62,7 @@ def generate_ics(start_year_selector: ttk.Combobox, end_year_selector: ttk.Combo
         event = Event()
         event.name = holiday.name
         event.begin = datetime.datetime.strptime(holiday.start_date, '%Y-%m-%d')
-        event.description = f"Description: {holiday.description}\nSchedule: {holiday.schedule}"
+        event.description = f"Description: {holiday.description}\nSchedule: {holiday.schedule}\nReligion: {holiday.religion}"
         if holiday.end_date is not None:
             event.end = datetime.datetime.strptime(holiday.end_date, '%Y-%m-%d')
         event.make_all_day()

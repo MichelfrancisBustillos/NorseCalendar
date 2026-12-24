@@ -58,6 +58,11 @@ class UI():
         logging.info("Initializing GUI Object")
         # Create GUI Elements
         self.window = window
+        self.holidays = []
+        self.result_years = []
+        self.no_result_years = []
+        self.selected_religions = set()
+        self.religion_filter_vars = {}
         self.create_top()
         tab_control = ttk.Notebook(self.window)
         tab1 = ttk.Frame(tab_control)
@@ -69,7 +74,7 @@ class UI():
         self.summary.pack(fill="both", expand=True)
         tab2 = ttk.Frame(tab_control)
         tab_control.add(tab2, text="Table View")
-        self.columns = ("Name", "Start", "End", "Description", "Schedule")
+        self.columns = ("Name", "Start", "End", "Description", "Schedule", "Religion")
         self.table = ttk.Treeview(tab2, columns=self.columns, show='headings')
         self.reverse = False
         for self.col in self.columns:
@@ -85,6 +90,8 @@ class UI():
         self.table.column("Description", minwidth=500, width=500, stretch=True)
         self.table.heading("Schedule", text="Schedule")
         self.table.column("Schedule", minwidth=500, width=500, stretch=True)
+        self.table.heading("Religion", text="Religion")
+        self.table.column("Religion", minwidth=150, width=150, stretch=False)
 
         yscrollbar = ttk.Scrollbar(tab2, orient="vertical", command=self.table.yview)
         yscrollbar.pack(side="right", fill="y")
@@ -135,6 +142,18 @@ class UI():
         self.end_year_selector.set(str(self.current_year))
         self.end_year_selector.pack(pady=10, side=tk.RIGHT)
         year_frame2.pack()
+        religion_frame = ttk.Frame(self.window)
+        religion_label = tk.Label(religion_frame, text="Religion:")
+        religion_label.pack(side=tk.LEFT)
+        self.religion_menu = tk.Menu(self.window, tearoff=False)
+        self.religion_filter = ttk.Menubutton(
+            religion_frame,
+            text="All religions",
+            menu=self.religion_menu
+        )
+        self.religion_filter.state(["disabled"])
+        self.religion_filter.pack(side=tk.LEFT)
+        religion_frame.pack()
         top_buttons = ttk.Frame(self.window)
         #submit_button = tk.Button(top_buttons,text="Submit")
         submit_button = tk.Button(top_buttons, text="Submit", command=self.submit)
@@ -191,38 +210,19 @@ class UI():
             else:
                 years = list(range(int(self.start_year_selector.get()),
                                    int(self.end_year_selector.get())+1))
+            self.holidays = []
+            self.result_years = years
+            self.no_result_years = []
             for year in years:
                 logging.info("Requesting Year: %s", year)
-                self.summary.config(state='normal')
                 holidays = get_holidays(year)
                 if holidays is None:
                     logging.error("No holidays calculated for year %d.", year)
-                    self.summary.insert(1.0,
-                                    f"No holidays calculated for {year}. See log for details.\n")
+                    self.no_result_years.append(year)
                 else:
-                    self.summary.insert(1.0, generate_summary(holidays))
-                    self.summary.config(state='disabled')
-                    for holiday in holidays:
-                        clean_end_date = holiday.end_date if holiday.end_date else ""
-                        clean_description = holiday.description if holiday.description else ""
-                        clean_schedule = holiday.schedule if holiday.schedule else ""
-
-                        self.table.insert("",
-                                    tk.END,
-                                    text=holiday.name,
-                                    values=(holiday.name,
-                                            holiday.start_date,
-                                            clean_end_date,
-                                            clean_description,
-                                            clean_schedule))
-                        event_details = (
-                            f"{holiday.name}\n"
-                            f"Description: {holiday.description}\n"
-                            f"Schedule: {holiday.schedule}"
-                        )
-
-                        start_date = datetime.datetime.strptime(str(holiday.start_date), '%Y-%m-%d')
-                        self.calendar_widget.calevent_create(start_date, event_details, 'holiday')
+                    self.holidays.extend(holidays)
+            self.update_religion_menu()
+            self.refresh_results()
             self.calendar_widget.tag_config('holiday', background='lightblue', foreground='black')
             self.calendar_widget.config(state='normal',
                                     mindate=datetime.date((int(self.start_year_selector.get())-1),
@@ -256,12 +256,137 @@ class UI():
         self.table.delete(*self.table.get_children())
         self.start_year_selector.set(str(datetime.datetime.now().year))
         self.end_year_selector.set(str(datetime.datetime.now().year))
+        self.holidays = []
+        self.result_years = []
+        self.no_result_years = []
+        self.selected_religions.clear()
+        self.update_religion_menu()
+        self.refresh_results()
         self.generate_ics_button.config(state='disabled')
         self.generate_printable_button.config(state='disabled')
         self.calendar_widget.calevent_remove('all')
         self.calendar_widget.selection_set(datetime.date.today())
         self.calendar_widget.config(state='disabled')
         return "break"
+
+    def update_religion_menu(self):
+        """Update the religion filter choices from the current results."""
+        available_religions = {
+            holiday.religion or "" for holiday in self.holidays
+        }
+        self.selected_religions.intersection_update(available_religions)
+        self.religion_filter_vars = {}
+        self.religion_menu.delete(0, tk.END)
+        self.religion_menu.add_command(
+            label="All religions",
+            command=self.clear_religion_filter
+        )
+        if available_religions:
+            self.religion_menu.add_separator()
+        for religion in sorted(
+                available_religions,
+                key=lambda value: (value == "", value.casefold())):
+            variable = tk.BooleanVar(
+                master=self.window,
+                value=religion in self.selected_religions
+            )
+            self.religion_filter_vars[religion] = variable
+            self.religion_menu.add_checkbutton(
+                label=religion or "Unspecified",
+                variable=variable,
+                command=self.religion_filter_changed
+            )
+        self.religion_filter.state(
+            ["!disabled"] if self.holidays else ["disabled"]
+        )
+        self.update_religion_filter_label()
+
+    def update_religion_filter_label(self):
+        """Show the active religion filter in the dropdown button."""
+        if not self.selected_religions:
+            label = "All religions"
+        elif len(self.selected_religions) == 1:
+            religion = next(iter(self.selected_religions))
+            label = religion or "Unspecified"
+        else:
+            label = f"{len(self.selected_religions)} religions"
+        self.religion_filter.configure(text=label)
+
+    def religion_filter_changed(self):
+        """Apply the selected religion filters to all result views."""
+        self.selected_religions = {
+            religion for religion, variable in self.religion_filter_vars.items()
+            if variable.get()
+        }
+        self.update_religion_filter_label()
+        self.refresh_results()
+
+    def clear_religion_filter(self):
+        """Show results for all religions."""
+        self.selected_religions.clear()
+        for variable in self.religion_filter_vars.values():
+            variable.set(False)
+        self.update_religion_filter_label()
+        self.refresh_results()
+
+    def refresh_results(self):
+        """Render the summary, table, and calendar using the active filter."""
+        if not hasattr(self, "calendar_widget"):
+            return
+        if self.selected_religions:
+            holidays = [
+                holiday for holiday in self.holidays
+                if (holiday.religion or "") in self.selected_religions
+            ]
+        else:
+            holidays = self.holidays
+
+        self.summary.config(state='normal')
+        self.summary.delete(1.0, tk.END)
+        for year in reversed(self.result_years):
+            if year in self.no_result_years:
+                self.summary.insert(
+                    tk.END,
+                    f"No holidays calculated for {year}. See log for details.\n"
+                )
+            else:
+                year_holidays = [
+                    holiday for holiday in holidays
+                    if str(holiday.start_date).startswith(f"{year}-")
+                ]
+                self.summary.insert(tk.END, generate_summary(year_holidays))
+        self.summary.config(state='disabled')
+
+        self.table.delete(*self.table.get_children())
+        for holiday in holidays:
+            self.table.insert(
+                "",
+                tk.END,
+                text=holiday.name,
+                values=(
+                    holiday.name,
+                    holiday.start_date,
+                    holiday.end_date or "",
+                    holiday.description or "",
+                    holiday.schedule or "",
+                    holiday.religion or ""
+                )
+            )
+
+        self.calendar_widget.calevent_remove('all')
+        for holiday in holidays:
+            event_details = (
+                f"{holiday.name}\n"
+                f"Description: {holiday.description}\n"
+                f"Schedule: {holiday.schedule}\n"
+                f"Religion: {holiday.religion}"
+            )
+            start_date = datetime.datetime.strptime(
+                str(holiday.start_date), '%Y-%m-%d'
+            )
+            self.calendar_widget.calevent_create(
+                start_date, event_details, 'holiday'
+            )
 
     def combo_box_selected(self):
         """

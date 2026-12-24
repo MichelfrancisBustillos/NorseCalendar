@@ -19,6 +19,8 @@ Three display options are provided for viewing the results:
 - Table View: A table with each event and it's properties are displayed in an easier to read format.
 - Calendar View: A monthly calendar view with the events marked on their respective dates.
 
+Use the Religion dropdown above the results to select one or more religions. The Summary, Table View, and Calendar update to show matching events; choose "All religions" to clear the filter.
+
 An ICS file can be generated using the 'Generate ICS' button at the bottom. This can be used to import the calculated holidays into most popular calendar software (Google Calendar, Outlook, Apple Calendar, etc.)
 A printable summary can be generated using the 'Generate Printable Summary' button at the bottom. This creates a text file that can be printed for offline reference.
 
