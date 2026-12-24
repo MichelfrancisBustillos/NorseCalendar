@@ -131,7 +131,7 @@ def calculate_dates(year: int) -> List[Holiday] | None:
 
     # Calculate Holidays
     holidays.append(Holiday(
-        "Yule",
+        "Yule (Norse)",
         holidays[
             next(i for i, x in enumerate(holidays) if x.name == 'Winter Solstice')
         ].start_date,
@@ -197,7 +197,7 @@ def calculate_dates(year: int) -> List[Holiday] | None:
         "Norse Paganism"
     ))
     holidays.append(Holiday(
-        "Ostara",
+        "Ostara (Norse)",
         next_full_moon(holidays[
             next(i for i, x in enumerate(holidays) if x.name == 'Spring Equinox')
         ].start_date),
@@ -209,7 +209,7 @@ def calculate_dates(year: int) -> List[Holiday] | None:
     holidays.append(Holiday(
         "Sigrblot",
         next_new_moon(holidays[
-            next(i for i, x in enumerate(holidays) if x.name == 'Ostara')
+            next(i for i, x in enumerate(holidays) if x.name == 'Ostara (Norse)')
         ].start_date),
         None,
         "Marks the start of campaigning season where weather was getting warmer, Offering sacrifices for victories in battle",
@@ -219,13 +219,13 @@ def calculate_dates(year: int) -> List[Holiday] | None:
     holidays.append(Holiday(
         "Summer Nights Holy Tide",
         holidays[
-            next(i for i, x in enumerate(holidays) if x.name == 'Ostara')
+            next(i for i, x in enumerate(holidays) if x.name == 'Ostara (Norse)')
         ].start_date,
         holidays[
             next(i for i, x in enumerate(holidays) if x.name == 'Sigrblot')
         ].start_date,
         "The spring festival that marked the beginning of the Norse year's summer season",
-        "Start: Ostara, End: Sigrblot",
+        "Start: Ostara (Norse), End: Sigrblot",
         "Norse Paganism"
     ))
     holidays.append(Holiday(
@@ -370,6 +370,97 @@ def calculate_dates(year: int) -> List[Holiday] | None:
         "The preparation for the start of the planting season",
         "Halfway between previous Winter Solstice and Spring Equinox",
         "Norse Paganism"
+    ))
+
+    holidays.append(Holiday(
+        "Imbolc",
+        datetime.datetime(year, 2, 1),
+        datetime.datetime(year, 2, 2),
+        "Celebration of the goddess Brigit, marking the beginning of spring and the lengthening of days. Celebrated with a fire festival.",
+        "February 1st to February 2nd",
+        "Celtic Paganism"
+    ))
+
+    holidays.append(Holiday(
+        "Beltane",
+        datetime.datetime(year, 5, 1),
+        None,
+        "Celebration of fertility, fire, and the blossoming of life, marking the start of the summer season. Celebrated with a fire festival.",
+        "May 1st",
+        "Celtic Paganism"
+    ))
+
+    holidays.append(Holiday(
+        "Lughnasadh",
+        datetime.datetime(year, 8, 1),
+        None,
+        "Celebration of the first harvest, honoring the Celtic god Lugh and the abundance of the earth. Celebrated with a fire festival.",
+        "August 1st",
+        "Celtic Paganism"
+    ))
+
+    holidays.append(Holiday(
+        "Samhain",
+        datetime.datetime(year, 10, 31),
+        None,
+        "Honoring the dead and marking the end of the harvest season, a time when the veil between worlds is thin. Celebrated with a fire festival. Also the Celtric New Year.",
+        "October 31st",
+        "Celtic Paganism"
+    ))
+
+    holidays.append(Holiday(
+        "Ostara (Celtic)",
+        holidays[
+            next(i for i, x in enumerate(holidays) if x.name == 'Spring Equinox')
+        ].start_date,
+        None,
+        "Celebration of the spring equinox, honoring the goddess Eostre and the renewal of life",
+        "Spring Equinox",
+        "Celtic Paganism"
+    ))
+
+    holidays.append(Holiday(
+        "Mabon",
+        holidays[
+            next(i for i, x in enumerate(holidays) if x.name == 'Fall Equinox')
+        ].start_date,
+        None,
+        "Celebration of the autumn equinox, giving thanks for the harvest and honoring the balance of light and dark",
+        "Fall Equinox",
+        "Celtic Paganism"
+    ))
+
+    holidays.append(Holiday(
+        "Yule (Celtic)",
+        holidays[
+            next(i for i, x in enumerate(holidays) if x.name == 'Winter Solstice')
+        ].start_date,
+        holidays[
+            next(i for i, x in enumerate(holidays) if x.name == 'Winter Solstice')
+        ].start_date + datetime.timedelta(days=1),
+        "Celebration of the winter solstice, honoring the rebirth of the sun and the return of light",
+        "Winter Solstice and day after",
+        "Celtic Paganism"
+    ))
+    
+    holidays.append(Holiday(
+        "Litha",
+        holidays[
+            next(i for i, x in enumerate(holidays) if x.name == 'Summer Solstice')
+        ].start_date,
+        None,
+        "Celebration of the summer solstice, honoring the peak of the sun's power and the abundance of life",
+        "Summer Solstice",
+        "Celtic Paganism"
+    ))
+    
+    holidays.append(Holiday(
+        "Morrigan's Nights",
+        datetime.datetime(year, 6, 4),
+        datetime.datetime(year, 6, 6),
+        "Honoring the Celtic goddess Morrigan, associated with war, fate, and sovereignty",
+        "June 4th to June 6th",
+        "Celtic Paganism"
     ))
 
     # Add Sunwait holidays
